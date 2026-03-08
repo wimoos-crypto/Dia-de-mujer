@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Día de la Mujer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:linear-gradient(135deg,#6a0572,#ab0f7f,#ff4d6d);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+color:#333;
+}
+
+.container{
+background:#ffffff;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+width:340px;
+}
+
+h1{
+color:#c2185b;
+margin-bottom:5px;
+}
+
+p{
+color:#444;
+}
+
+input{
+padding:10px;
+width:80%;
+border-radius:8px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#c2185b;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#8e1344;
+}
+
+#sobre{
+font-size:80px;
+cursor:pointer;
+margin-top:20px;
+display:none;
+transition:transform 0.6s;
+}
+
+#sobre:hover{
+transform:scale(1.2);
+}
+
+#mensaje{
+display:none;
+margin-top:20px;
+font-size:15px;
+text-align:left;
+line-height:1.6;
+animation:aparecer 2s ease;
+}
+
+@keyframes aparecer{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.firma{
+margin-top:15px;
+font-family:'Dancing Script', cursive;
+font-size:24px;
+color:#8e1344;
+text-align:right;
+}
+
+.rosa{
+position:fixed;
+font-size:24px;
+animation:caer 7s linear infinite;
+}
+
+@keyframes caer{
+0%{transform:translateY(-10vh); opacity:1;}
+100%{transform:translateY(110vh); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌸 Feliz Día de la Mujer 🌸</h1>
+
+<p>Escribe tu nombre para recibir tu mensaje</p>
+
+<input id="nombre" placeholder="Tu nombre">
+
+<br>
+
+<button onclick="mostrarSobre()">Continuar</button>
+
+<div id="sobre" onclick="abrirCarta()">💌</div>
+
+<div id="mensaje"></div>
+
+</div>
+
+<script>
+
+let nombrePersona="";
+
+function mostrarSobre(){
+
+nombrePersona=document.getElementById("nombre").value;
+
+if(nombrePersona===""){
+alert("Por favor escribe tu nombre");
+return;
+}
+
+document.getElementById("sobre").style.display="block";
+
+}
+
+function abrirCarta(){
+
+let texto = `
+<p><b>${nombrePersona}</b>,</p>
+
+<p>Hoy celebramos tu fuerza, tu valentía y la luz única que aportas al mundo.</p>
+
+<p>Ser mujer es sinónimo de lucha, amor, inteligencia y resiliencia. Es la capacidad de levantarse, inspirar y transformar cada desafío en una oportunidad para crecer.</p>
+
+<p>Que nunca olvides lo valiosa que eres, lo lejos que puedes llegar y todo lo que eres capaz de lograr. Que tus sueños siempre encuentren el camino para hacerse realidad y que tu voz continúe inspirando a quienes te rodean.</p>
+
+<p><b>¡Feliz Día de la Mujer! 🌹</b></p>
+
+<p>Que hoy y siempre se reconozca tu grandeza, tu esfuerzo y tu hermosa esencia.</p>
+
+<div class="firma">Att: ING Wimoos</div>
+`;
+
+document.getElementById("mensaje").innerHTML = texto;
+document.getElementById("mensaje").style.display = "block";
+
+rosas();
+
+}
+
+function rosas(){
+
+setInterval(()=>{
+
+let rosa=document.createElement("div");
+rosa.className="rosa";
+rosa.innerHTML="🌹";
+
+rosa.style.left=Math.random()*100+"vw";
+rosa.style.fontSize=(Math.random()*25+15)+"px";
+
+document.body.appendChild(rosa);
+
+setTimeout(()=>{rosa.remove();},7000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
